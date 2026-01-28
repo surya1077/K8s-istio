@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-app1
+  namespace: istio-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-app1
+  template:
+    metadata:
+      labels:
+        app: java-app1
+    spec:
+      containers:
+        - name: app1
+          image: eclipse-temurin:21-jdk
+          command: ["/bin/bash","-lc"]
+          args:
+            - |
+              mkdir -p /www;
+              cat >/www/index.html <<'EOF'
+              <html>
+                <body>
+                  <h2>Hello from Java App1 (jwebserver)</h2>
+                  <p>Try /app2 via Istio Gateway routing too.</p>
+                </body>
+              </html>
+              EOF
+              # JDK built-in web server
+              jwebserver -b 0.0.0.0 -p 8080 -d /www
+          ports:
+            - containerPort: 8080

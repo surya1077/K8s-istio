@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-app2
+  namespace: istio-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-app2
+  template:
+    metadata:
+      labels:
+        app: java-app2
+    spec:
+      containers:
+      - name: app
+        image: eclipse-temurin:21-jdk
+        ports:
+        - containerPort: 8080
+        command: ["/bin/bash","-lc"]
+        args:
+          - |
+            mkdir -p /www;
+            cat >/www/index.html <<'EOF'
+            <html>
+              <body>
+                <h2>Hello from Java App2 (jwebserver)</h2>
+              </body>
+            </html>
+            EOF
+            jwebserver -b 0.0.0.0 -p 8080 -d /www

@@ -1,0 +1,32 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: java-mesh-routing
+  namespace: istio-demo
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - java-mesh-gateway
+  http:
+  - match:
+    - uri:
+        prefix: /app1
+    rewrite:
+      uri: /
+    route:
+    - destination:
+        host: java-app1.istio-demo.svc.cluster.local
+        port:
+          number: 80
+
+  - match:
+    - uri:
+        prefix: /app2
+    rewrite:
+      uri: /
+    route:
+    - destination:
+        host: java-app2.istio-demo.svc.cluster.local
+        port:
+          number: 80

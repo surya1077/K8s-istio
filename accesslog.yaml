@@ -1,0 +1,11 @@
+apiVersion: telemetry.istio.io/v1alpha1
+kind: Telemetry
+metadata:
+  name: access-logs-with-user-agent
+  namespace: istio-demo
+spec:
+  accessLogging:
+  - providers:
+    - name: envoy
+    filter:
+      expression: "true"
